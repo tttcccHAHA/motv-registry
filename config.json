@@ -2,14 +2,27 @@
   "registryId": "motv-auto-registry",
   "registryName": "MoTv Auto-Updated Registry",
   "maxAgeDays": 30,
-  "maxReposPerQuery": 15,
-  "maxFilesPerRepo": 5,
-  "maxTotalSources": 40,
+  "maxReposPerQuery": 20,
+  "maxFilesPerRepo": 6,
+  "maxSourcesPerRepo": 3,
+  "maxTotalSources": 60,
   "timeoutSeconds": 6,
   "searchQueries": [
     "topic:motv-registry",
     "iptv m3u public",
+    "free movies m3u",
+    "fast tv channels m3u",
+    "anime m3u playlist",
     "public domain movies json"
+  ],
+  "githubIssueQueries": [
+    "m3u playlist public",
+    "iptv m3u8 working",
+    "free movies m3u"
+  ],
+  "gitlabSearchQueries": [
+    "iptv m3u",
+    "movies playlist m3u"
   ],
   "seedUrls": []
 }

@@ -212,6 +212,44 @@ class TestRegistryUpdater(unittest.TestCase):
             self.assertIn("Working Sources Published:** 3", report_text)
             self.assertIn(".jar", report_text)
 
+    def test_extract_urls_from_text_filters_noise_and_unwraps_proxies(self) -> None:
+        thread = """
+        Try [list](https://ghps.cc/https://raw.githubusercontent.com/u/r/main/movies.m3u),
+        also https://cdn.example.com/feed.json and https://img.example.com/logo.png
+        and skip https://bad.example.com/spider.jar and https://github.com/u/r
+        """
+        urls = ur.extract_urls_from_text(thread)
+        self.assertEqual(
+            set(urls),
+            {
+                "https://raw.githubusercontent.com/u/r/main/movies.m3u",
+                "https://cdn.example.com/feed.json",
+            },
+        )
+
+    def test_apply_diversity_cap_limits_entries_per_repo(self) -> None:
+        entries = [
+            {
+                "url": f"https://raw.githubusercontent.com/alice/big/main/l{i}.m3u",
+                "latencyMs": 100 + i * 10,
+            }
+            for i in range(5)
+        ] + [
+            {
+                "url": f"https://raw.githubusercontent.com/bob/alt/main/a{i}.m3u",
+                "latencyMs": 200 + i * 10,
+            }
+            for i in range(2)
+        ]
+        selected = ur.apply_diversity_cap(entries, max_per_repo=2, max_total=5)
+        self.assertEqual(len(selected), 4)
+        alice_kept = [e for e in selected if "alice/big" in e["url"]]
+        bob_kept = [e for e in selected if "bob/alt" in e["url"]]
+        self.assertEqual(len(alice_kept), 2)
+        self.assertEqual(len(bob_kept), 2)
+        self.assertEqual(alice_kept[0]["latencyMs"], 100)
+        self.assertEqual(alice_kept[1]["latencyMs"], 110)
+
 
 if __name__ == "__main__":
     unittest.main()

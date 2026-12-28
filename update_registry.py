@@ -95,6 +95,53 @@ _CB_BLOB_RE = re.compile(
     re.IGNORECASE,
 )
 _TXT_STREAM_RE = re.compile(r'^[^,\r\n"{}\[\]]{1,60},https?://', re.MULTILINE)
+_TEXT_URL_RE = re.compile(
+    r'https?://[^\s"<>\\`\x27\)\]\}\u3000-\u303F\uFF00-\uFFEF]+',
+    re.IGNORECASE,
+)
+_BLOCKED_TEXT_EXTS = (
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".svg",
+    ".ico",
+    ".css",
+    ".js",
+    ".pdf",
+    ".zip",
+    ".rar",
+    ".7z",
+    ".apk",
+    ".jar",
+    ".exe",
+    ".dmg",
+    ".html",
+    ".htm",
+)
+_BLOCKED_TEXT_HOSTS = (
+    "github.com",
+    "w3.org",
+    "schema.org",
+    "fonts.googleapis.com",
+    "youtube.com",
+    "youtu.be",
+    "twitter.com",
+    "x.com",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+)
+_MEDIA_URL_HINTS = (
+    ".json",
+    ".m3u8",
+    ".m3u",
+    ".txt",
+    "raw.githubusercontent.com",
+    "/-/raw/",
+    "/raw/",
+)
 
 
 def utc_now_iso() -> str:
@@ -234,6 +281,199 @@ def _github_headers(token: str | None) -> dict[str, str]:
     if token:
         headers["Authorization"] = f"Bearer {token}"
     return headers
+
+
+def extract_urls_from_text(text: str) -> list[str]:
+    """Extract media-relevant http(s) URLs from markdown/issue thread text."""
+    if not text:
+        return []
+    seen: set[str] = set()
+    out: list[str] = []
+    for raw in _TEXT_URL_RE.findall(text):
+        url = raw.rstrip(".,;:!?").strip()
+        if len(url) < 12:
+            continue
+        url = normalize_repo_raw_url(url)
+        parsed = urllib.parse.urlparse(url)
+        host = parsed.netloc.lower()
+        path_lower = parsed.path.lower()
+        if not host:
+            continue
+        if any(host == b or host.endswith("." + b) for b in _BLOCKED_TEXT_HOSTS):
+            continue
+        if path_lower.endswith(_BLOCKED_TEXT_EXTS):
+            continue
+        url_lower = url.lower()
+        if not any(hint in url_lower for hint in _MEDIA_URL_HINTS):
+            continue
+        if url not in seen:
+            seen.add(url)
+            out.append(url)
+    return out
+
+
+def github_search_issue_urls(
+    query: str,
+    since_iso: str,
+    max_issues: int,
+    token: str | None,
+    timeout: float = 10.0,
+) -> tuple[list[str], bool]:
+    """Search public GitHub issues/discussions updated after since_iso and extract media URLs."""
+    full_q = f"{query} is:issue updated:>{since_iso}" if "updated:" not in query else query
+    params = urllib.parse.urlencode(
+        {
+            "q": full_q,
+            "sort": "updated",
+            "order": "desc",
+            "per_page": str(min(max(max_issues, 1), 30)),
+        }
+    )
+    url = f"https://api.github.com/search/issues?{params}"
+    try:
+        status, body, _ = _http_request(url, timeout=timeout, headers=_github_headers(token))
+    except Exception:
+        return [], False
+    if status == 403:
+        return [], True
+    if status != 200 or not body:
+        return [], False
+    try:
+        items = json.loads(body).get("items", [])
+    except json.JSONDecodeError:
+        return [], False
+
+    urls: list[str] = []
+    seen: set[str] = set()
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        issue_body = str(item.get("body") or "")
+        for u in extract_urls_from_text(issue_body):
+            if u not in seen:
+                seen.add(u)
+                urls.append(u)
+    return urls, False
+
+
+def gitlab_search_projects(
+    query: str,
+    since_iso: str,
+    max_projects: int,
+    timeout: float = 10.0,
+) -> list[dict[str, Any]]:
+    """Search public GitLab projects recently active on or after since_iso."""
+    params = urllib.parse.urlencode(
+        {
+            "search": query,
+            "order_by": "last_activity_at",
+            "sort": "desc",
+            "per_page": str(min(max(max_projects, 1), 20)),
+            "visibility": "public",
+        }
+    )
+    url = f"https://gitlab.com/api/v4/projects?{params}"
+    try:
+        status, body, _ = _http_request(url, timeout=timeout)
+    except Exception:
+        return []
+    if status != 200 or not body:
+        return []
+    try:
+        projects = json.loads(body)
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(projects, list):
+        return []
+    out: list[dict[str, Any]] = []
+    for proj in projects:
+        if not isinstance(proj, dict):
+            continue
+        last_act = str(proj.get("last_activity_at") or "")[:10]
+        if last_act and last_act < since_iso:
+            continue
+        out.append(proj)
+    return out[:max_projects]
+
+
+def gitlab_list_project_files(
+    project_id: int,
+    path_with_namespace: str,
+    branch: str,
+    max_files: int,
+    timeout: float = 10.0,
+) -> list[str]:
+    """List likely media catalog/playlist raw URLs in a public GitLab repository."""
+    url = f"https://gitlab.com/api/v4/projects/{project_id}/repository/tree?recursive=true&per_page=100"
+    try:
+        status, body, _ = _http_request(url, timeout=timeout)
+    except Exception:
+        return []
+    if status != 200 or not body:
+        return []
+    try:
+        entries = json.loads(body)
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(entries, list):
+        return []
+
+    candidates: list[str] = []
+    for entry in entries:
+        if not isinstance(entry, dict) or entry.get("type") != "blob":
+            continue
+        path = str(entry.get("path", ""))
+        lower = path.lower()
+        if not lower.endswith(MEDIA_EXTENSIONS):
+            continue
+        if any(part in lower for part in IGNORED_PATH_PARTS):
+            continue
+        base = lower.rsplit("/", 1)[-1]
+        if base in IGNORED_FILE_NAMES or base.startswith("readme"):
+            continue
+        candidates.append(path)
+
+    candidates.sort(key=_score_repo_path, reverse=True)
+    raw_urls: list[str] = []
+    for path in candidates[:max_files]:
+        encoded_path = urllib.parse.quote(path, safe="/")
+        encoded_branch = urllib.parse.quote(branch, safe="/")
+        raw_urls.append(f"https://gitlab.com/{path_with_namespace}/-/raw/{encoded_branch}/{encoded_path}")
+    return raw_urls
+
+
+def _source_bucket(url: str) -> str:
+    parsed = urllib.parse.urlparse(url)
+    host = parsed.netloc.lower()
+    parts = [p for p in parsed.path.split("/") if p]
+    if host == "raw.githubusercontent.com" and len(parts) >= 2:
+        return f"gh:{parts[0].lower()}/{parts[1].lower()}"
+    if host == "gitlab.com" and "-" in parts:
+        idx = parts.index("-")
+        return f"gl:{'/'.join(parts[:idx]).lower()}"
+    return f"host:{host}"
+
+
+def apply_diversity_cap(
+    entries: list[dict[str, Any]],
+    max_per_repo: int,
+    max_total: int,
+) -> list[dict[str, Any]]:
+    """Sort fastest-first while capping how many sources come from any single repo/host."""
+    ordered = sorted(entries, key=lambda e: e["latencyMs"])
+    counts: dict[str, int] = {}
+    selected: list[dict[str, Any]] = []
+    cap = max(1, max_per_repo)
+    for entry in ordered:
+        bucket = _source_bucket(str(entry.get("url", "")))
+        used = counts.get(bucket, 0)
+        if used >= cap:
+            continue
+        counts[bucket] = used + 1
+        selected.append(entry)
+        if len(selected) >= max_total:
+            break
+    return selected
 
 
 def github_search_repos(
@@ -718,6 +958,7 @@ def _render_report(
     working_entries: list[dict[str, Any]],
     logs: list[tuple[str, bool, str]],
     rate_limited: bool,
+    source_counts: dict[str, int] | None = None,
 ) -> str:
     lines = [
         "# MoTv Registry Scan Report",
@@ -727,6 +968,9 @@ def _render_report(
         f"- **Working Sources Published:** {len(working_entries)}",
         f"- **Discarded:** {sum(1 for _, ok, _ in logs if not ok)}",
     ]
+    if source_counts:
+        breakdown = ", ".join(f"{k}: {v}" for k, v in source_counts.items())
+        lines.append(f"- **Discovery Breakdown:** {breakdown}")
     if rate_limited:
         lines.append("- **Warning:** GitHub Search API returned HTTP 403 (rate-limited).")
     lines.extend(["", "## Working Sources", ""])
@@ -761,22 +1005,30 @@ def run_update(
     max_age_days = int(config.get("maxAgeDays", 30))
     max_repos = int(config.get("maxReposPerQuery", 15))
     max_files = int(config.get("maxFilesPerRepo", 5))
+    max_per_repo = int(config.get("maxSourcesPerRepo", 3))
     max_total = int(config.get("maxTotalSources", 40))
     timeout = float(config.get("timeoutSeconds", 6))
     since_iso = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=max_age_days)).strftime("%Y-%m-%d")
 
     candidate_urls: list[str] = []
     seen_urls: set[str] = set()
+    discovery_counts = {
+        "Seeds": 0,
+        "GitHub repos": 0,
+        "GitHub threads": 0,
+        "GitLab projects": 0,
+    }
 
-    def add_candidate(u: str) -> None:
+    def add_candidate(u: str, bucket: str) -> None:
         cu = normalize_repo_raw_url(u)
         if cu.startswith(("http://", "https://")) and cu not in seen_urls:
             seen_urls.add(cu)
             candidate_urls.append(cu)
+            discovery_counts[bucket] = discovery_counts.get(bucket, 0) + 1
 
     for seed in config.get("seedUrls") or []:
         if isinstance(seed, str) and seed.strip():
-            add_candidate(seed)
+            add_candidate(seed, "Seeds")
 
     rate_limited = False
     seen_repos: set[str] = set()
@@ -794,7 +1046,35 @@ def run_update(
                 continue
             seen_repos.add(full_name)
             for file_url in list_repo_candidate_files(full_name, branch, max_files, token):
-                add_candidate(file_url)
+                add_candidate(file_url, "GitHub repos")
+
+    issue_queries = [
+        str(q).strip() for q in (config.get("githubIssueQueries") or []) if str(q).strip()
+    ]
+    for iq in issue_queries:
+        if rate_limited:
+            break
+        found_urls, limited = github_search_issue_urls(iq, since_iso, max_repos, token)
+        if limited:
+            rate_limited = True
+        for found_url in found_urls:
+            add_candidate(found_url, "GitHub threads")
+
+    seen_gl_projects: set[int] = set()
+    gl_queries = [
+        str(q).strip() for q in (config.get("gitlabSearchQueries") or []) if str(q).strip()
+    ]
+    for gq in gl_queries:
+        projects = gitlab_search_projects(gq, since_iso, max_repos)
+        for proj in projects:
+            pid = proj.get("id")
+            ns = str(proj.get("path_with_namespace", "")).strip()
+            branch = str(proj.get("default_branch", "")).strip() or "main"
+            if not isinstance(pid, int) or not ns or pid in seen_gl_projects:
+                continue
+            seen_gl_projects.add(pid)
+            for file_url in gitlab_list_project_files(pid, ns, branch, max_files):
+                add_candidate(file_url, "GitLab projects")
 
     logs: list[tuple[str, bool, str]] = []
     verified_by_url: dict[str, dict[str, Any]] = {}
@@ -823,7 +1103,11 @@ def run_update(
                     logs.append((url, False, reason))
 
     previous = _load_previous_versions(output_path)
-    sorted_entries = sorted(verified_by_url.values(), key=lambda e: e["latencyMs"])[:max_total]
+    sorted_entries = apply_diversity_cap(
+        list(verified_by_url.values()),
+        max_per_repo=max_per_repo,
+        max_total=max_total,
+    )
 
     sources_out: list[dict[str, Any]] = []
     for entry in sorted_entries:
@@ -855,7 +1139,14 @@ def run_update(
         "sources": sources_out,
     }
 
-    report = _render_report(now_iso, len(candidate_urls), sorted_entries, logs, rate_limited)
+    report = _render_report(
+        now_iso,
+        len(candidate_urls),
+        sorted_entries,
+        logs,
+        rate_limited,
+        source_counts=discovery_counts,
+    )
     if not dry_run:
         output_path.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         report_path.write_text(report, encoding="utf-8")
