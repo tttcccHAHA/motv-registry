@@ -1,0 +1,15 @@
+{
+  "registryId": "motv-auto-registry",
+  "registryName": "MoTv Auto-Updated Registry",
+  "maxAgeDays": 30,
+  "maxReposPerQuery": 15,
+  "maxFilesPerRepo": 5,
+  "maxTotalSources": 40,
+  "timeoutSeconds": 6,
+  "searchQueries": [
+    "topic:motv-registry",
+    "iptv m3u public",
+    "public domain movies json"
+  ],
+  "seedUrls": []
+}
