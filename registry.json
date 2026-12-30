@@ -1,24 +1,16 @@
 {
   "registryId": "motv-auto-registry",
   "name": "MoTv Auto-Updated Registry",
-  "updatedAt": "2026-12-29T12:38:59Z",
+  "updatedAt": "2026-12-30T00:29:24Z",
   "mirrors": [],
   "linkedRegistries": [],
   "sources": [
-    {
-      "id": "m3u-dc7521b9f2",
-      "name": "raw.githubusercontent.com/br.m3u",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/FancyCoolerGuy2283/Free-TV-IPTV/main/stream/br.m3u"
-    },
     {
       "id": "m3u-cd406877a9",
       "name": "raw.githubusercontent.com/at_plutotv.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/zkkm2580/iptv-playlist/master/streams/at_plutotv.m3u"
     },
     {
@@ -26,23 +18,63 @@
       "name": "raw.githubusercontent.com/PLEX.m3u8",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/aivrar/Open-Media-Explorer/main/packs/english-media-starter-pack/playlists/PLEX.m3u8"
+    },
+    {
+      "id": "m3u-7080d1000b",
+      "name": "raw.githubusercontent.com/hk_full.m3u",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Titancar98/hk-iptv/main/hk_full.m3u"
     },
     {
       "id": "m3u-4d6ac01003",
       "name": "raw.githubusercontent.com/AMAZON%20FIRE.m3u8",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/aivrar/Open-Media-Explorer/main/packs/english-media-starter-pack/playlists/AMAZON%20FIRE.m3u8"
+    },
+    {
+      "id": "m3u-91e7075bc2",
+      "name": "raw.githubusercontent.com/playlist_full.m3u",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Titancar98/hk-iptv/main/playlist_full.m3u"
+    },
+    {
+      "id": "m3u-dc7521b9f2",
+      "name": "raw.githubusercontent.com/br.m3u",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/FancyCoolerGuy2283/Free-TV-IPTV/main/stream/br.m3u"
+    },
+    {
+      "id": "m3u-abe8dcefe6",
+      "name": "raw.githubusercontent.com/cn_cctv.m3u",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/zkkm2580/iptv-playlist/master/streams/cn_cctv.m3u"
+    },
+    {
+      "id": "m3u-f9dc386338",
+      "name": "raw.githubusercontent.com/LIVE%20SPORTS.m3u8",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/aivrar/Open-Media-Explorer/main/packs/english-media-starter-pack/playlists/LIVE%20SPORTS.m3u8"
     },
     {
       "id": "m3u-250a51e5a6",
       "name": "raw.githubusercontent.com/modeltv-demo.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/B-DAGBERT/ModelTV-Releases/main/demo/modeltv-demo.m3u"
     },
     {
@@ -50,87 +82,55 @@
       "name": "raw.githubusercontent.com/Freetv.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/FancyCoolerGuy2283/Free-TV-IPTV/main/Freetv.m3u"
     },
     {
-      "id": "m3u-20ee8a064f",
-      "name": "raw.githubusercontent.com/gt_streamhispanatv.m3u",
+      "id": "m3u-e51593a7ab",
+      "name": "raw.githubusercontent.com/playlist-geo.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/gt_streamhispanatv.m3u"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Bear-by-Patagonia/iptv-live/main/playlist-geo.m3u"
     },
     {
-      "id": "m3u-0a671bbb16",
-      "name": "raw.githubusercontent.com/playlist.m3u",
+      "id": "m3u-b27b2ee2c4",
+      "name": "raw.githubusercontent.com/hk.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Bear-by-Patagonia/iptv-live/main/playlist.m3u"
-    },
-    {
-      "id": "m3u-abe8dcefe6",
-      "name": "raw.githubusercontent.com/cn_cctv.m3u",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/zkkm2580/iptv-playlist/master/streams/cn_cctv.m3u"
-    },
-    {
-      "id": "m3u-f5deca985a",
-      "name": "raw.githubusercontent.com/FINAL_IPTV_GEO.m3u",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Zaman-Topu/Ip-tv-Collection/main/FINAL_IPTV_GEO.m3u"
-    },
-    {
-      "id": "m3u-8c605bb952",
-      "name": "raw.githubusercontent.com/us.m3u",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Jahanzeb2007-beep/ZEB-IPTV/main/playlists/us.m3u"
-    },
-    {
-      "id": "m3u-f9dc386338",
-      "name": "raw.githubusercontent.com/LIVE%20SPORTS.m3u8",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/aivrar/Open-Media-Explorer/main/packs/english-media-starter-pack/playlists/LIVE%20SPORTS.m3u8"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Titancar98/hk-iptv/main/hk.m3u"
     },
     {
       "id": "m3u-7fbb89a513",
       "name": "raw.githubusercontent.com/1usdtv-playlist.m3u8",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/DenisMF/iptv/main/old/1usdtv-playlist.m3u8"
     },
     {
-      "id": "m3u-f8d9162f27",
-      "name": "raw.githubusercontent.com/movies.m3u",
+      "id": "m3u-20ee8a064f",
+      "name": "raw.githubusercontent.com/gt_streamhispanatv.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Jahanzeb2007-beep/ZEB-IPTV/main/playlists/movies.m3u"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/gt_streamhispanatv.m3u"
     },
     {
-      "id": "m3u-5d59576ecc",
-      "name": "raw.githubusercontent.com/deu.m3u",
+      "id": "m3u-1368dba560",
+      "name": "raw.githubusercontent.com/it.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/dav-hofmann/dipo/main/deu.m3u"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/FancyCoolerGuy2283/Free-TV-IPTV/main/stream/it.m3u"
     },
     {
       "id": "m3u-3f2b742074",
       "name": "raw.githubusercontent.com/ir_wnslive.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/zkkm2580/iptv-playlist/master/streams/ir_wnslive.m3u"
     },
     {
@@ -138,136 +138,136 @@
       "name": "raw.githubusercontent.com/FINAL_MOVIES_COMPLETE.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/Zaman-Topu/Ip-tv-Collection/main/FINAL_MOVIES_COMPLETE.m3u"
     },
     {
-      "id": "m3u-1368dba560",
-      "name": "raw.githubusercontent.com/it.m3u",
+      "id": "m3u-f8d9162f27",
+      "name": "raw.githubusercontent.com/movies.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/FancyCoolerGuy2283/Free-TV-IPTV/main/stream/it.m3u"
-    },
-    {
-      "id": "m3u-835e01cb1a",
-      "name": "raw.githubusercontent.com/iptvrch.m3u",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u"
-    },
-    {
-      "id": "m3u-96e3c976d2",
-      "name": "raw.githubusercontent.com/base.m3u",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Bear-by-Patagonia/iptv-live/main/sources/base.m3u"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Jahanzeb2007-beep/ZEB-IPTV/main/playlists/movies.m3u"
     },
     {
       "id": "m3u-54b8ce3cc0",
       "name": "raw.githubusercontent.com/ir_wnslive.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ir_wnslive.m3u"
     },
     {
-      "id": "m3u-79dd34ede7",
-      "name": "raw.githubusercontent.com/deu.clean.m3u",
+      "id": "m3u-835e01cb1a",
+      "name": "raw.githubusercontent.com/iptvrch.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/dav-hofmann/dipo/main/deu.clean.m3u"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u"
     },
     {
-      "id": "m3u-b27b2ee2c4",
-      "name": "raw.githubusercontent.com/hk.m3u",
+      "id": "m3u-5d59576ecc",
+      "name": "raw.githubusercontent.com/deu.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Titancar98/hk-iptv/main/hk.m3u"
-    },
-    {
-      "id": "m3u-e1b032286b",
-      "name": "raw.githubusercontent.com/playlist.m3u",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Titancar98/hk-iptv/main/playlist.m3u"
-    },
-    {
-      "id": "m3u-4724a2f87e",
-      "name": "raw.githubusercontent.com/eagle-tv.m3u",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Mario371/Eagle-tv/main/eagle-tv.m3u"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/dav-hofmann/dipo/main/deu.m3u"
     },
     {
       "id": "m3u-c00f15dc2d",
       "name": "raw.githubusercontent.com/a.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/mhd56745/ds/refs/heads/main/a.m3u#1"
+    },
+    {
+      "id": "m3u-f5deca985a",
+      "name": "raw.githubusercontent.com/FINAL_IPTV_GEO.m3u",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Zaman-Topu/Ip-tv-Collection/main/FINAL_IPTV_GEO.m3u"
     },
     {
       "id": "m3u-4b0ad0169e",
       "name": "raw.githubusercontent.com/in.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/Jahanzeb2007-beep/ZEB-IPTV/main/playlists/in.m3u"
     },
     {
-      "id": "m3u-e51593a7ab",
-      "name": "raw.githubusercontent.com/playlist-geo.m3u",
+      "id": "m3u-8c605bb952",
+      "name": "raw.githubusercontent.com/us.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Bear-by-Patagonia/iptv-live/main/playlist-geo.m3u"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Jahanzeb2007-beep/ZEB-IPTV/main/playlists/us.m3u"
     },
     {
-      "id": "m3u-93def65d5e",
-      "name": "raw.githubusercontent.com/verified.m3u",
+      "id": "m3u-0a671bbb16",
+      "name": "raw.githubusercontent.com/playlist.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/Titancar98/hk-iptv/main/verified.m3u"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Bear-by-Patagonia/iptv-live/main/playlist.m3u"
+    },
+    {
+      "id": "m3u-96e3c976d2",
+      "name": "raw.githubusercontent.com/base.m3u",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Bear-by-Patagonia/iptv-live/main/sources/base.m3u"
     },
     {
       "id": "m3u-aeedae7765",
       "name": "raw.githubusercontent.com/cn_cctv.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn_cctv.m3u"
     },
     {
-      "id": "m3u-0dbb77f1d2",
-      "name": "gitlab.com/polaczona_lista_uporzadkowana.m3u",
+      "id": "m3u-79dd34ede7",
+      "name": "raw.githubusercontent.com/deu.clean.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://gitlab.com/nycko123/Telewizja_Android_Auto/-/raw/main/app/src/main/assets/polaczona_lista_uporzadkowana.m3u"
-    },
-    {
-      "id": "m3u-715ecc050a",
-      "name": "raw.githubusercontent.com/world.m3u",
-      "type": "m3u_playlist",
-      "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
-      "url": "https://raw.githubusercontent.com/saikumarnukala/tv-playlist/main/world.m3u"
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/dav-hofmann/dipo/main/deu.clean.m3u"
     },
     {
       "id": "m3u-c566a14f28",
       "name": "raw.githubusercontent.com/free_channels.m3u",
       "type": "m3u_playlist",
       "version": 1,
-      "updatedAt": "2026-12-29T12:38:59Z",
+      "updatedAt": "2026-12-30T00:29:24Z",
       "url": "https://raw.githubusercontent.com/DMcFee711/free-iptv-playlist/main/free_channels.m3u"
+    },
+    {
+      "id": "m3u-715ecc050a",
+      "name": "raw.githubusercontent.com/world.m3u",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/saikumarnukala/tv-playlist/main/world.m3u"
+    },
+    {
+      "id": "m3u-4724a2f87e",
+      "name": "raw.githubusercontent.com/eagle-tv.m3u",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://raw.githubusercontent.com/Mario371/Eagle-tv/main/eagle-tv.m3u"
+    },
+    {
+      "id": "m3u-0dbb77f1d2",
+      "name": "gitlab.com/polaczona_lista_uporzadkowana.m3u",
+      "type": "m3u_playlist",
+      "version": 1,
+      "updatedAt": "2026-12-30T00:29:24Z",
+      "url": "https://gitlab.com/nycko123/Telewizja_Android_Auto/-/raw/main/app/src/main/assets/polaczona_lista_uporzadkowana.m3u"
     }
   ]
 }
